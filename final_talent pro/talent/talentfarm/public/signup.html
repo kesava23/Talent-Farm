@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Signup – DigitalBridge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
+  <!-- Firebase Configuration -->
+  <script>
+    const firebaseConfig = {
+  apiKey: "AIzaSyB_svqSvmrJP1Tj98QULccp786PX1TUsyQ",
+  authDomain: "education-4286a.firebaseapp.com",
+  projectId: "education-4286a",
+  storageBucket: "education-4286a.firebasestorage.app",
+  messagingSenderId: "1093255897244",
+  appId: "1:1093255897244:web:0fde7ffed9437d47778d59",
+  measurementId: "G-70Y7ZXC8ES"
+};
+    firebase.initializeApp(firebaseConfig);
+  </script>
+
+  <style>
+    body {
+      background-image: url('pixel.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center backdrop-blur-md bg-opacity-80">
+
+  <!-- Top Right Home Button -->
+  <a href="index.html" class="absolute top-4 right-4 text-indigo-600 font-semibold hover:underline">Go to Home</a>
+
+  <div class="bg-white/90 p-8 rounded-2xl shadow-xl w-full max-w-md">
+    <h2 class="text-2xl font-bold text-center text-indigo-700 mb-6">Create Your Account</h2>
+
+    <form onsubmit="validateForm(event)" class="space-y-4">
+      <div>
+        <label class="block text-gray-700 font-medium mb-1">Email</label>
+        <input type="email" id="email" required placeholder="you@example.com"
+               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+      </div>
+      <div>
+        <label class="block text-gray-700 font-medium mb-1">Password</label>
+        <input type="password" id="password" required placeholder="••••••••"
+               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+      </div>
+      <div>
+        <label class="block text-gray-700 font-medium mb-1">Confirm Password</label>
+        <input type="password" id="confirm-password" required placeholder="••••••••"
+               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+      </div>
+
+      <p id="error-message" class="hidden text-sm text-red-600 font-medium"></p>
+
+      <button type="submit"
+              class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg">
+        Sign Up
+      </button>
+    </form>
+
+    <p class="mt-4 text-center text-sm text-gray-600">
+      Already have an account?
+      <a href="login.html" class="text-indigo-600 hover:underline">Login</a>
+    </p>
+  </div>
+
+  <!-- Form Submission and Firebase Signup Script -->
+  <script>
+    function validateForm(event) {
+      event.preventDefault();
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm-password').value;
+      const error = document.getElementById('error-message');
+
+      if (password !== confirm) {
+        error.textContent = "Passwords do not match!";
+        error.classList.remove("hidden");
+        return;
+      }
+
+      firebase.auth().createUserWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+          alert("Signup successful!");
+          window.location.href = "login.html"; // Redirect after signup
+        })
+        .catch((errorObj) => {
+          error.textContent = errorObj.message;
+          error.classList.remove("hidden");
+        });
+    }
+  </script>
+</body>
+</html>
